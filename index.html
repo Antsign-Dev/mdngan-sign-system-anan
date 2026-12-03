@@ -7,7 +7,7 @@
 <title>ระบบวางแบบป้าย · มดงานการป้าย</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
-<script src="config.js"></script>
+<script>document.write('<script src="config.js?v='+Date.now()+'"><\/script>')</script>
 <style>
 :root{--bg:#141210;--panel:#1d1a17;--line:rgba(255,235,215,.14);--ink:#f3ece4;--mut:#b6a99c;--acc:#e3ad92}
 *{box-sizing:border-box}html,body{margin:0;height:100%;background:radial-gradient(1200px 700px at 70% -10%,#2a221c,transparent),var(--bg);color:var(--ink);font-family:"IBM Plex Sans Thai",system-ui,sans-serif}
@@ -49,11 +49,12 @@ details ol{padding-left:18px;margin:8px 0}
 </form>
 </main>
 <script>
+const DEFAULT_API='https://script.google.com/macros/s/AKfycbxpeVtc1x72QDdOC6aMiatcQfPcw_pceKUT0if5Der5UOEfv_lWS2WXbeC3tBg-_Pal/exec';
 const $=s=>document.querySelector(s),m=$('#m'),bar=$('.bar'),bi=$('.bar i');
 const why=decodeURIComponent((location.hash||'').slice(1));if(why){m.textContent=why;}if(why||location.search)history.replaceState(null,'',location.pathname);
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function gunzip(buf){const ds=new DecompressionStream('gzip');return new Response(new Blob([buf]).stream().pipeThrough(ds)).arrayBuffer();}
-$('#f').addEventListener('submit',async e=>{e.preventDefault();const API=(window.APP_CONFIG||{}).api;if(!API){m.textContent='ระบบยังไม่ได้ตั้งค่า (config.js)';return;}
+$('#f').addEventListener('submit',async e=>{e.preventDefault();const API=(window.APP_CONFIG||{}).api||DEFAULT_API;if(!API){m.textContent='ระบบยังไม่ได้ตั้งค่า (config.js)';return;}
  $('#go').disabled=true;m.className='msg';m.textContent='กำลังตรวจสอบสิทธิ์…';
  try{const r=await fetch(API,{method:'POST',body:JSON.stringify({action:'login',user:$('#u').value.trim(),pass:$('#p').value,agree:$('#ag').checked})});const j=await r.json();$('#p').value='';
   if(!j.ok)throw new Error(j.error||'เข้าสู่ระบบไม่สำเร็จ');
