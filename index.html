@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>ระบบวางแบบป้าย · มดงานการป้าย</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="config.js"></script>
+<style>
+:root{--bg:#141210;--panel:#1d1a17;--line:rgba(255,235,215,.14);--ink:#f3ece4;--mut:#b6a99c;--acc:#e3ad92}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:radial-gradient(1200px 700px at 70% -10%,#2a221c,transparent),var(--bg);color:var(--ink);font-family:"IBM Plex Sans Thai",system-ui,sans-serif}
+main{min-height:100%;display:grid;place-items:center;padding:24px}
+.card{width:min(440px,100%);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px 24px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.brand{display:flex;gap:12px;align-items:center;margin-bottom:18px}.brand svg{flex:none}
+.brand b{display:block;font-size:17px}.brand small{color:var(--mut)}
+label{display:grid;gap:6px;font-size:13.5px;margin:12px 0}
+input[type=text],input[type=password]{padding:11px 12px;border-radius:11px;border:1px solid var(--line);background:#13110f;color:var(--ink);font:inherit}
+input:focus{outline:2px solid var(--acc);outline-offset:1px}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;color:var(--mut);line-height:1.55;margin:14px 0}
+.agree input{margin-top:3px;accent-color:var(--acc);width:18px;height:18px;flex:none}
+button{width:100%;padding:12px;border-radius:12px;border:0;background:linear-gradient(180deg,#e9b89c,#c98d6e);color:#1b130e;font:600 15px inherit;font-family:inherit;cursor:pointer}
+button[disabled]{opacity:.6;cursor:wait}
+.msg{min-height:22px;font-size:13px;color:#f3a38e;margin-top:10px}.msg.ok{color:#9be3b4}
+details{margin-top:16px;font-size:12.5px;color:var(--mut);line-height:1.65}summary{cursor:pointer;color:var(--ink)}
+details ol{padding-left:18px;margin:8px 0}
+.foot{margin-top:14px;font-size:11.5px;color:var(--mut);text-align:center}
+.bar{height:3px;background:#2a2521;border-radius:3px;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
+</style>
+</head>
+<body>
+<main>
+<form class="card" id="f" autocomplete="on">
+ <div class="brand"><svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#2a221c" stroke="#e3ad92"/><ellipse cx="24" cy="15" rx="5" ry="4.5" fill="#e3ad92"/><ellipse cx="24" cy="24" rx="4" ry="4" fill="#e3ad92"/><ellipse cx="24" cy="34" rx="6" ry="7" fill="#e3ad92"/><path d="M20 12l-4-5M28 12l4-5M20 24l-8-3M28 24l8-3M20 28l-8 6M28 28l8 6" stroke="#e3ad92" stroke-width="1.6" stroke-linecap="round"/></svg>
+  <div><b>ระบบวางแบบป้าย</b><small>บริษัท มดงานการป้าย · สำหรับผู้ได้รับอนุญาตเท่านั้น</small></div></div>
+ <label>ชื่อผู้ใช้<input type="text" id="u" required autocomplete="username" autocapitalize="off" spellcheck="false"></label>
+ <label>รหัสผ่าน<input type="password" id="p" required autocomplete="current-password"></label>
+ <div class="agree"><input type="checkbox" id="ag" required><label for="ag" style="margin:0;display:block">ข้าพเจ้ายอมรับว่าข้อมูลในระบบเป็นความลับและเป็นทรัพย์สินทางปัญญาของบริษัท มดงานการป้าย จะไม่ส่งต่อ คัดลอก หรือนำแบบ สเปค และราคาไปให้ผู้อื่นใช้ผลิตหรือเสนอราคาแทน (อ่านเงื่อนไขด้านล่าง)</label></div>
+ <button id="go">เข้าสู่ระบบ</button>
+ <div class="bar" hidden><i></i></div>
+ <div class="msg" id="m" aria-live="polite"></div>
+ <details><summary>เงื่อนไขการใช้งานและการรักษาความลับ</summary>
+  <ol><li>โปรแกรม แบบวางป้าย โมเดล 3 มิติ สเปควัสดุ วิธีคิดราคา และองค์ความรู้ในระบบนี้ เป็นทรัพย์สินทางปัญญาของบริษัท มดงานการป้าย</li>
+  <li>ผู้ได้รับสิทธิ์ใช้ข้อมูลเพื่อพิจารณางานร่วมกับบริษัทเท่านั้น จะไม่ส่งต่อ คัดลอก แคปหน้าจอ หรือนำไปให้บุคคลหรือผู้รับจ้างรายอื่นผลิตหรือเสนอราคาแทน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร</li>
+  <li>บริษัทจะไม่นำข้อมูลของลูกค้า ภาพสถานที่ หรือข้อมูลส่วนบุคคลไปเผยแพร่ หรือใช้ในทางที่ทำให้ลูกค้าเสียชื่อเสียงหรือเสียหายโดยเด็ดขาด</li>
+  <li>การเข้าใช้งานทุกครั้งถูกบันทึก และภาพในระบบมีลายน้ำชื่อผู้ใช้</li></ol></details>
+ <div class="foot">© มดงานการป้าย · สงวนลิขสิทธิ์</div>
+</form>
+</main>
+<script>
+const $=s=>document.querySelector(s),m=$('#m'),bar=$('.bar'),bi=$('.bar i');
+const why=decodeURIComponent((location.hash||'').slice(1));if(why){m.textContent=why;}if(why||location.search)history.replaceState(null,'',location.pathname);
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function gunzip(buf){const ds=new DecompressionStream('gzip');return new Response(new Blob([buf]).stream().pipeThrough(ds)).arrayBuffer();}
+$('#f').addEventListener('submit',async e=>{e.preventDefault();const API=(window.APP_CONFIG||{}).api;if(!API){m.textContent='ระบบยังไม่ได้ตั้งค่า (config.js)';return;}
+ $('#go').disabled=true;m.className='msg';m.textContent='กำลังตรวจสอบสิทธิ์…';
+ try{const r=await fetch(API,{method:'POST',body:JSON.stringify({action:'login',user:$('#u').value.trim(),pass:$('#p').value,agree:$('#ag').checked})});const j=await r.json();$('#p').value='';
+  if(!j.ok)throw new Error(j.error||'เข้าสู่ระบบไม่สำเร็จ');
+  m.className='msg ok';m.textContent='กำลังถอดรหัสโปรแกรม…';bar.hidden=false;
+  const res=await fetch('bundle.enc',{cache:'no-store'});const total=+res.headers.get('content-length')||0;const rd=res.body.getReader();const parts=[];let got=0;
+  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;if(total)bi.style.width=(got/total*90)+'%';}
+  const enc=new Uint8Array(got);let o=0;for(const p of parts){enc.set(p,o);o+=p.length;}
+  const key=await crypto.subtle.importKey('raw',b64(j.key),'AES-GCM',false,['decrypt']);
+  const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:enc.slice(0,12)},key,enc.slice(12));j.key=null;
+  const pack=JSON.parse(new TextDecoder().decode(await gunzip(plain)));bi.style.width='100%';
+  const A={};for(const [p,d] of Object.entries(pack.assets))A[p]=URL.createObjectURL(new Blob([b64(d)],{type:p.endsWith('.png')?'image/png':'image/jpeg'}));
+  window.__ASSETS=A;window.ASIA_SESSION={url:API,token:j.token,exp:j.exp,user:j.user,role:j.role};
+  document.open();document.write(pack.html);document.close();}
+ catch(err){m.className='msg';m.textContent=err.message==='Failed to fetch'?'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ลองใหม่อีกครั้ง':(/operation|decrypt/i.test(err.message)?'ถอดรหัสไม่สำเร็จ (กุญแจไม่ตรงกับไฟล์ bundle.enc)':err.message);$('#go').disabled=false;bar.hidden=true;bi.style.width='0';}});
+</script>
+</body>
+</html>
